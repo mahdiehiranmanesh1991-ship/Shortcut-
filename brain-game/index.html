@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101735">
+  <title>باشگاه مغز</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="brand">
+      <span class="brand-mark" aria-hidden="true">🧠</span>
+      <div><p>تمرین روزانه</p><h1>باشگاه مغز</h1></div>
+      <button id="sound-toggle" class="icon-button" type="button" aria-pressed="true" aria-label="قطع صدا">🔊</button>
+    </header>
+
+    <section id="start-screen" class="glass screen active" aria-labelledby="welcome-title">
+      <div class="hero-icon" aria-hidden="true">⚡</div>
+      <p class="eyebrow">آماده‌ای ذهنت را به چالش بکشی؟</p>
+      <h2 id="welcome-title">سریع فکر کن، بیشتر امتیاز بگیر!</h2>
+      <p class="muted">در هر دور با یک چالش تصادفی حافظه، محاسبه یا تشخیص رنگ روبه‌رو می‌شوی.</p>
+      <fieldset class="difficulty">
+        <legend>درجهٔ سختی</legend>
+        <div class="segmented">
+          <label><input type="radio" name="difficulty" value="easy"> آسان</label>
+          <label><input type="radio" name="difficulty" value="normal" checked> معمولی</label>
+          <label><input type="radio" name="difficulty" value="hard"> سخت</label>
+        </div>
+      </fieldset>
+      <div class="record-card"><span>🏆 بهترین رکورد</span><strong><span data-record>۰</span> امتیاز</strong></div>
+      <button id="start-button" class="primary" type="button">شروع بازی <span aria-hidden="true">←</span></button>
+      <p class="hint">برای شروع می‌توانید کلید Enter را هم بزنید.</p>
+    </section>
+
+    <section id="game-screen" class="screen" aria-label="صفحه بازی">
+      <div class="dashboard glass">
+        <div><small>امتیاز</small><strong id="score">۰</strong></div>
+        <div><small>زنجیره</small><strong id="streak">🔥 ۰</strong></div>
+        <div><small>رکورد</small><strong data-record>۰</strong></div>
+      </div>
+      <div class="timer-wrap glass" aria-label="زمان باقی‌مانده">
+        <span id="timer-text">۶۰ ثانیه</span>
+        <div class="timer-track"><div id="timer-bar"></div></div>
+      </div>
+      <section id="game-area" class="game-card glass" aria-live="polite"></section>
+      <div id="feedback" role="status" aria-live="assertive"></div>
+      <button id="pause-button" class="secondary" type="button">⏸ توقف</button>
+    </section>
+
+    <section id="result-screen" class="glass screen" aria-labelledby="result-title">
+      <div class="hero-icon" aria-hidden="true">🏅</div>
+      <p class="eyebrow">زمان تمام شد!</p>
+      <h2 id="result-title">آفرین، تمرین عالی بود</h2>
+      <div class="final-score"><span>امتیاز نهایی</span><strong id="final-score">۰</strong></div>
+      <p id="new-record" class="new-record" hidden>رکورد تازه ثبت شد! 🎉</p>
+      <div class="result-stats"><span>بیشترین زنجیره <b id="best-streak">۰</b></span><span>پاسخ صحیح <b id="correct-count">۰</b></span></div>
+      <button id="restart-button" class="primary" type="button">دوباره بازی کن</button>
+      <button id="home-button" class="text-button" type="button">بازگشت به صفحهٔ شروع</button>
+    </section>
+  </main>
+  <div id="pause-dialog" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <div class="glass pause-box"><h2 id="pause-title">بازی متوقف شد</h2><p>هر وقت آماده بودی ادامه بده.</p><button id="resume-button" class="primary" type="button">ادامهٔ بازی</button></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
